@@ -1,20 +1,45 @@
-# Clock-Library-Documentation
+# ClockLibrary
 
-Welcome to the Clock Library Documentation on ROBLOX!
-Here you will see all the needed info to start using the Clock Library on ROBLOX!
-Documentation: https://github.com/TironpcPeteR/Clock-Library-Documentation/wiki/Clock-Library-Documentation
+A small timer library for Roblox. You make a clock, give it a duration, start it, and it tells you when time passes, when it finishes, and everything in between. It can also drive a UI label for you.
 
-# WIKI
+Made by [@Tironpc](https://devforum.roblox.com/u/tironpc).
 
-Check the Wiki for a Tutorial on how to get started on using the Clock Library's main feature (for now) the ClockInstance, and the Module's Documentation!
-Wiki: https://github.com/TironpcPeteR/Clock-Library-Documentation/wiki
+## Quick example
 
-# ClockInstance Tutorial
+```lua
+local ClockLibrary = require(game.ReplicatedStorage.ClockLibrary)
 
-Check the ClockInstance Tutorial!
-ClockInstance Tutorial: https://github.com/TironpcPeteR/Clock-Library-Documentation/wiki/ClockInstance-Tutorial
+local Clock = ClockLibrary.CreateClock("Round_Timer", {
+	UIText = RoundLabel, -- the label updates by itself
+})
 
-# Patch Notes
+Clock:SetDuration(120)
+Clock:Start()
 
-Check all the versions of Clock Library in the Patch Notes!
-Patch Notes: https://github.com/TironpcPeteR/Clock-Library-Documentation/wiki/Patch-Notes
+Clock.OnFinish:Connect(function()
+	print("round over")
+end)
+```
+
+## What it does
+
+- Countdown timers with events: Connect, Once, Wait (with timeout) and DisconnectAll
+- Drives any UI object with a `.Text` property
+- Pause, resume, restart, reverse, speed up or slow down
+- Snapshots of a timer, and serializable state (`GetState` / `SetState`)
+- Sounds (`Sound` or `AudioPlayer`)
+- Modes that run a function or clean up an instance when the timer ends
+
+## Documentation
+
+- [Clock Library Documentation](https://github.com/PeteRTironpc/Clock-Library-Documentation/wiki/Clock-Library-Documentation)
+- [ClockInstance Tutorial](https://github.com/PeteRTironpc/Clock-Library-Documentation/wiki/ClockInstance-Tutorial)
+- [Patch Notes](https://github.com/PeteRTironpc/Clock-Library-Documentation/wiki/Patch-Notes)
+
+## Version
+
+1.2
+
+## License
+
+MIT. See [LICENSE](LICENSE).
